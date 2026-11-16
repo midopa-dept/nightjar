@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="c2Grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1f2e"/>
+      <stop offset="1" stop-color="#12161f"/>
+    </linearGradient>
+    <linearGradient id="implantGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1a1a"/>
+      <stop offset="1" stop-color="#1f1212"/>
+    </linearGradient>
+    <marker id="arrowL" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto">
+      <path d="M8,0 L0,4 L8,8 Z" fill="#8892a0"/>
+    </marker>
+    <marker id="arrowR" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#8892a0"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="480" rx="12" fill="#0d1117"/>
+
+  <!-- Air-gap banner -->
+  <rect x="20" y="20" width="920" height="44" rx="8" fill="#161b26" stroke="#3a4356" stroke-width="1.5"/>
+  <text x="480" y="48" text-anchor="middle" fill="#e2c8ff" font-size="15" font-weight="bold">폐쇄망 LAN (인터넷 없음)</text>
+
+  <!-- === C2 (attacker) === -->
+  <rect x="40" y="90" width="380" height="270" rx="10" fill="url(#c2Grad)" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="60" y="120" fill="#e2c8ff" font-size="15" font-weight="bold">공격자 PC — C2 서버</text>
+  <text x="60" y="142" fill="#8892a0" font-size="12">nightjar-c2.exe</text>
+
+  <text x="60" y="176" fill="#b0b8c8" font-size="13">· Flask + TLS (:8443)</text>
+  <text x="60" y="200" fill="#b0b8c8" font-size="13">· /beacon — 임플란트 통신</text>
+  <text x="60" y="224" fill="#b0b8c8" font-size="13">· /admin/* — 웹 UI (브라우저)</text>
+  <text x="60" y="248" fill="#b0b8c8" font-size="13">· 명령 전송 / 결과 확인</text>
+  <text x="60" y="272" fill="#b0b8c8" font-size="13">· AES-256-GCM 페이로드 암호화</text>
+
+  <text x="60" y="320" fill="#666e7a" font-size="12">192.168.1.10:8443</text>
+
+  <!-- === Implant (victim) === -->
+  <rect x="540" y="90" width="380" height="270" rx="10" fill="url(#implantGrad)" stroke="#6a3a3a" stroke-width="1.5"/>
+  <text x="560" y="120" fill="#ffb0b0" font-size="15" font-weight="bold">피해자 PC (Windows 10) — 임플란트</text>
+  <text x="560" y="142" fill="#8892a0" font-size="12">nightjar.exe</text>
+
+  <text x="560" y="176" fill="#b0b8c8" font-size="13">· HTTPS beacon 루프 (5s ± 20% jitter)</text>
+  <text x="560" y="200" fill="#b0b8c8" font-size="13">· modules:</text>
+  <text x="580" y="224" fill="#b0b8c8" font-size="13">sysinfo · keylog · files · process</text>
+  <text x="580" y="248" fill="#b0b8c8" font-size="13">screenshot · persist</text>
+  <text x="560" y="272" fill="#b0b8c8" font-size="13">· 재연결: 지수 백오프 (1s → 60s)</text>
+
+  <text x="560" y="320" fill="#666e7a" font-size="12">192.168.1.20</text>
+
+  <!-- Bidirectional link -->
+  <line x1="420" y1="205" x2="540" y2="205" stroke="#8892a0" stroke-width="2" marker-start="url(#arrowL)" marker-end="url(#arrowR)"/>
+  <text x="480" y="192" text-anchor="middle" fill="#8892a0" font-size="12">HTTPS (TLS)</text>
+  <text x="480" y="228" text-anchor="middle" fill="#666e7a" font-size="11">+ AES-256-GCM</text>
+
+  <!-- Footnote -->
+  <text x="480" y="420" text-anchor="middle" fill="#666e7a" font-size="12">실전 유포: .docm 매크로 → PowerShell → 메모리 로드 (교육에서는 .exe 직접 실행)</text>
+</svg>

@@ -16,6 +16,12 @@ build/offline-pkg/
 # PyInstaller
 *.spec
 *.pyinstaller
+build-work-*/
+
+# Offline build intermediates (extracted on the air-gapped PC)
+python-embed/
+uv
+uv.exe
 
 # macOS
 .DS_Store

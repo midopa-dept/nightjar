@@ -21,18 +21,7 @@ This project is published under the **MIT license** and is provided **AS IS**.
 
 ## Scenario
 
-```
-Air-gapped network (no internet)
-
-  [Attacker PC]                 [Victim PC (Windows 10)]
-  C2 server (nightjar-c2.exe)   Implant (nightjar.exe)
-  ┌─────────────────────┐       ┌─────────────────────┐
-  │ Flask + TLS (443)   │◄─────►│ HTTPS beacon (5s)   │
-  │ Web UI (browser)    │  LAN   │ sysinfo/keylog/     │
-  │ Send cmds / view res│       │ file/proc/screenshot│
-  └─────────────────────┘       └─────────────────────┘
-        192.168.1.10:8443            192.168.1.20
-```
+![Nightjar architecture](docs/architecture.svg)
 
 - **Attacker PC**: runs the C2 server + browses to the web UI
 - **Victim PC**: runs the implant .exe (in the wild a .docm macro auto-runs it; in education you run it directly)
