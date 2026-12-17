@@ -184,6 +184,6 @@ python3 tests/test_integration.py   # TLS/HTTP 통합 테스트
 
 ## License
 
-[MIT](LICENSE) — Copyright (c) 2026 Junha Kang
+[MIT](LICENSE) — Copyright (c) 2026 midopa-dept
 
 Uses [Qwen3.8 27B Abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated) (based on Qwen/Qwen3.8-27B) as the LLM, and the [Stewart](https://github.com/midopa-dept/stewart) agent runner to author this project.
